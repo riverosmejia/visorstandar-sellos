@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sellos: historias y fases</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#533afd;--primary-deep:#4434d4;--subdued:#b9b9f9;--navy:#1c1e54;--ink:#0d253d;--ink-2:#273951;--mute:#64748d;--soft:#f6f9fc;--cream:#f5e9d4;--lemon:#9b6829;--line:#e3e8ee;--shadow:rgba(0,55,112,.08) 0 1px 3px;--side:260px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;font-weight:300;font-size:16px;line-height:1.5;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+.mesh{position:relative;height:120px;overflow:hidden}
+.mesh::before{content:"";position:absolute;inset:-40px;filter:blur(6px);background:
+ radial-gradient(45% 95% at 5% 55%,rgba(245,233,212,.95),transparent 62%),
+ radial-gradient(40% 85% at 26% 30%,rgba(249,150,80,.38),transparent 62%),
+ radial-gradient(46% 95% at 52% 45%,rgba(178,132,255,.42),transparent 66%),
+ radial-gradient(52% 110% at 78% 35%,rgba(83,58,253,.68),transparent 66%),
+ radial-gradient(38% 85% at 100% 55%,rgba(234,34,97,.5),transparent 62%)}
+.mesh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#fff 100%)}
+nav{position:fixed;top:0;left:0;bottom:0;width:var(--side);background:#fff;border-right:1px solid var(--line);padding:22px 10px;overflow-y:auto;z-index:40;transition:transform .2s}
+nav b{display:block;font-weight:400;font-size:14px;padding:0 12px 14px}
+nav a{display:block;padding:11px 12px;border-radius:8px;color:var(--ink-2);text-decoration:none;font-size:15px;font-weight:400}
+nav a.active{background:var(--subdued);color:var(--primary-deep)}
+.content{margin-left:var(--side)}
+main{max-width:720px;margin:0 auto;padding:0 20px 110px}
+h1{font-size:34px;font-weight:300;line-height:1.08;letter-spacing:-.8px}
+h2{font-size:25px;font-weight:300;line-height:1.15;letter-spacing:-.4px;margin-bottom:14px}
+h3{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.6px;color:var(--mute);margin:22px 0 8px}
+header{padding:8px 0 24px;border-bottom:1px solid var(--line)}
+header p{color:var(--ink-2);margin-top:10px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.stats span{background:var(--soft);border:1px solid var(--line);border-radius:9999px;padding:5px 13px;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+section{margin-top:38px;scroll-margin-top:18px}
+.card{border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px;margin-top:12px}
+.head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.head h4{font-size:16px;font-weight:400}
+.id{font-size:13px;font-weight:500;color:var(--primary-deep);font-variant-numeric:tabular-nums}
+.tag{font-size:11px;font-weight:400;padding:2px 9px;border-radius:9999px;background:var(--cream);color:var(--lemon)}
+.done{margin-top:10px;background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px;color:var(--ink-2)}
+.done b{display:block;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.6px;color:var(--mute);margin-bottom:2px}
+.line{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:0}
+.line .id{flex:none;width:32px;padding-top:2px}
+ol{list-style:none;counter-reset:p}
+ol li{counter-increment:p;display:flex;gap:14px;padding:9px 0;align-items:flex-start}
+ol li::before{content:counter(p,decimal-leading-zero);flex:none;width:30px;height:30px;border-radius:9999px;background:var(--navy);color:#fff;font-size:11px;font-weight:400;display:flex;align-items:center;justify-content:center}
+ol li span{padding-top:3px}
+.note{background:var(--cream);border-radius:12px;padding:14px 16px;margin-top:14px;font-size:14px}
+ul.open{list-style:none}
+ul.open li{padding:12px 0;border-bottom:1px solid var(--line)}
+ul.open li:last-child{border-bottom:0}
+ul.open strong{display:block;font-weight:400}
+ul.open span{color:var(--mute);font-size:14px}
+.menu{display:none;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:9999px;background:var(--primary);color:#fff;font:400 15px 'Inter',system-ui,sans-serif;padding:13px 22px;box-shadow:rgba(0,55,112,.2) 0 8px 24px;cursor:pointer}
+.overlay{display:none;position:fixed;inset:0;background:rgba(13,37,61,.4);z-index:35}
+@media (max-width:900px){
+ nav{transform:translateX(-100%)}
+ nav.open{transform:none}
+ .content{margin-left:0}
+ .menu{display:block}
+ .overlay.show{display:block}
+}
+</style>
+</head>
+<body>
+<nav>
+  <b>Sellos · restaurantes</b>
+  <a href="#acceso">Registro y acceso</a>
+  <a href="#uso">Uso y control</a>
+  <a href="#flujo">Flujo</a>
+  <a href="#fases">Fases</a>
+  <a href="#decidir">Por decidir</a>
+</nav>
+<div class="overlay"></div>
+<button class="menu" type="button">Índice</button>
+
+<div class="content">
+<div class="mesh" aria-hidden="true"></div>
+<main>
+<header>
+  <h1>Tarjeta de sellos: historias y fases</h1>
+  <p>El cliente entra sin contraseñas ni códigos. La caja pone el sello.</p>
+  <div class="stats"><span>18 historias</span><span>5 fases</span><span>4 por decidir</span></div>
+</header>
+
+<section id="acceso">
+  <h2>Registro y acceso</h2>
+
+  <article class="card">
+    <div class="head"><span class="id">H1</span><h4>Inscribirme</h4></div>
+    <p>Como cliente nuevo, quiero escanear el QR y dejar solo celular y nombre, para tener mi tarjeta en menos de un minuto.</p>
+    <div class="done"><b>Listo cuando</b>No pide cédula; sin aceptar los datos no se guarda nada; la tarjeta sale con los sellos de regalo.</div>
+  </article>
+
+  <article class="card">
+    <div class="head"><span class="id">H2</span><h4>Volver</h4></div>
+    <p>Como cliente, quiero que el QR abra mi tarjeta de una vez, para no escribir nada.</p>
+    <div class="done"><b>Listo cuando</b>Sigue abriendo semanas después, también en iPhone.</div>
+  </article>
+
+  <article class="card">
+    <div class="head"><span class="id">H3</span><h4>Recuperarla</h4></div>
+    <p>Como cliente con celular nuevo, quiero pedir mi tarjeta por WhatsApp, para no perder mis sellos.</p>
+    <div class="done"><b>Listo cuando</b>El enlace llega solo a mi número; escribir el número de otro no muestra su tarjeta.</div>
+  </article>
+
+  <article class="card">
+    <div class="head"><span class="id">H4</span><h4>Sin WhatsApp</h4></div>
+    <p>Como cliente de un local sin WhatsApp conectado, quiero que la caja me muestre el QR de mi tarjeta.</p>
+    <div class="done"><b>Listo cuando</b>La caja lo saca desde mi ficha y queda anotado quién lo hizo.</div>
+  </article>
+
+  <article class="card">
+    <div class="head"><span class="id">H5</span><h4>Me inscribe la caja</h4></div>
+    <p>Como cliente que no puede escanear, quiero que la caja me registre con celular y nombre.</p>
+    <div class="done"><b>Listo cuando</b>Queda marcado que acepté los datos y quién me registró.</div>
+  </article>
+
+  <article class="card">
+    <div class="head"><span class="id">H6</span><h4>Mi premio es mío</h4></div>
+    <p>Como cliente, quiero que solo se canjee desde mi tarjeta, para que nadie lo cobre con mi número.</p>
+    <div class="done"><b>Listo cuando</b>No hay canje sin la solicitud enviada desde mi tarjeta.</div>
+  </article>
+</section>
+
+<section id="uso">
+  <h2>Uso y control</h2>
+
+  <h3>Cliente</h3>
+  <div class="line"><span class="id">H7</span><p>Veo cuántos sellos llevo, cuántos faltan y el premio; puedo pedir mi sello. <span class="tag">Ya está</span></p></div>
+
+  <h3>Caja</h3>
+  <div class="line"><span class="id">H8</span><p>Entro con un usuario que solo ve Sellos y solo su sede.</p></div>
+  <div class="line"><span class="id">H9</span><p>Me llegan las solicitudes con aviso, y las apruebo o rechazo.</p></div>
+  <div class="line"><span class="id">H10</span><p>Busco por nombre o celular y pongo el sello sin que lo pidan; anoto el valor de la compra.</p></div>
+  <div class="line"><span class="id">H11</span><p>Apruebo el canje que el cliente pide, y empieza una tarjeta nueva.</p></div>
+
+  <h3>Dueño</h3>
+  <div class="line"><span class="id">H12</span><p>Defino premio y número de sellos (máximo 20), con vista previa.</p></div>
+  <div class="line"><span class="id">H13</span><p>Regalo sellos al inscribirse, para que arranquen con avance.</p></div>
+  <div class="line"><span class="id">H14</span><p>Elijo sello por visita o por compra desde un monto.</p></div>
+  <div class="line"><span class="id">H15</span><p>Pauso la tarjeta sin borrar sellos.</p></div>
+  <div class="line"><span class="id">H16</span><p>Copio el enlace o imprimo el QR y el folleto.</p></div>
+  <div class="line"><span class="id">H17</span><p>Veo clientes, visitas, premios entregados y ventas anotadas.</p></div>
+  <div class="line"><span class="id">H18</span><p>Veo el historial de un cliente y anulo un sello mal puesto, con motivo.</p></div>
+</section>
+
+<section id="flujo">
+  <h2>Flujo</h2>
+  <ol>
+    <li><span>El dueño configura la tarjeta y pone el QR en el mostrador.</span></li>
+    <li><span>El cliente lo escanea, deja celular y nombre, y recibe su tarjeta.</span></li>
+    <li><span>Compra. La caja lo busca, o aprueba la solicitud que envió.</span></li>
+    <li><span>El cliente ve el sello en su tarjeta.</span></li>
+    <li><span>Al completar, pide el premio desde la tarjeta y la caja lo aprueba.</span></li>
+    <li><span>Si cambia de celular, la recupera por WhatsApp o en la caja.</span></li>
+  </ol>
+</section>
+
+<section id="fases">
+  <h2>Fases</h2>
+  <p>OMH programa y Claude revisa. Un commit por fase.</p>
+
+  <article class="card">
+    <div class="head"><span class="id">8.3</span><h4>Registro y caja</h4></div>
+    <p>H1, H2 y H4 a H11. Registro sin cédula, tarjeta recordada en el celular, rol Caja y pestaña para registrar.</p>
+    <div class="done"><b>Revisión</b>Una caja no ve otra sede; nada se duplica; un número ajeno no abre tarjetas.</div>
+  </article>
+  <article class="card">
+    <div class="head"><span class="id">8.4</span><h4>Programa</h4></div>
+    <p>H12 a H16. Vista previa, sellos de regalo, modo, pausa y enlace.</p>
+    <div class="done"><b>Revisión</b>El regalo se da una vez por número.</div>
+  </article>
+  <article class="card">
+    <div class="head"><span class="id">8.5</span><h4>Clientes</h4></div>
+    <p>H17 y H18. Cifras, lista, historial y anulación.</p>
+    <div class="done"><b>Revisión</b>Las cifras cuadran con los movimientos.</div>
+  </article>
+  <article class="card">
+    <div class="head"><span class="id">8.6</span><h4>Recuperar por WhatsApp</h4></div>
+    <p>H3.</p>
+    <div class="done"><b>Revisión</b>El enlace solo sale al número que escribe.</div>
+  </article>
+  <article class="card">
+    <div class="head"><span class="id">8.7</span><h4>Imagen</h4></div>
+    <p>Logo y color del negocio, y un QR en la tarjeta para que la caja lo escanee.</p>
+  </article>
+
+  <div class="note">Cada fase se detiene para probarla en la demo. Nada va a producción sin visto bueno. Para después: Google y Apple Wallet, avisos y cumpleaños.</div>
+</section>
+
+<section id="decidir">
+  <h2>Por decidir</h2>
+  <ul class="open">
+    <li><strong>¿Quitar la cédula?</strong><span>Recomiendo que sí; las historias ya lo asumen.</span></li>
+    <li><strong>¿Varios sellos de una vez?</strong><span>No: uno por visita o compra.</span></li>
+    <li><strong>¿Cuántos sellos de regalo?</strong><span>Cero, y cada negocio los sube.</span></li>
+    <li><strong>¿Cuentas de caja por sede o por persona?</strong><span>Las que el dueño quiera crear.</span></li>
+  </ul>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+  var nav=document.querySelector('nav'),ov=document.querySelector('.overlay'),btn=document.querySelector('.menu');
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  function close(){nav.classList.remove('open');ov.classList.remove('show');}
+  btn.addEventListener('click',function(){nav.classList.toggle('open');ov.classList.toggle('show');});
+  ov.addEventListener('click',close);
+  links.forEach(function(a){a.addEventListener('click',close);});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id);});
+      });
+    },{rootMargin:'-10% 0px -80% 0px'});
+    document.querySelectorAll('section').forEach(function(s){io.observe(s);});
+  }
+})();
+</script>
+</body>
+</html>
