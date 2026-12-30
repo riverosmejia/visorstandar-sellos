@@ -71,6 +71,7 @@ ul.open span{color:var(--mute);font-size:14px}
   <b>Sellos · restaurantes</b>
   <a href="#acceso">Registro y acceso</a>
   <a href="#uso">Uso y control</a>
+  <a href="#avisos">Avisos al celular</a>
   <a href="#flujo">Flujo</a>
   <a href="#fases">Fases</a>
   <a href="#decidir">Por decidir</a>
@@ -83,8 +84,8 @@ ul.open span{color:var(--mute);font-size:14px}
 <main>
 <header>
   <h1>Tarjeta de sellos: historias y fases</h1>
-  <p>El cliente entra sin contraseñas ni códigos. La caja pone el sello.</p>
-  <div class="stats"><span>18 historias</span><span>5 fases</span><span>4 por decidir</span></div>
+  <p>El cliente entra sin contraseñas ni códigos. Alguien del local aprueba el sello, en el mostrador o desde el celular.</p>
+  <div class="stats"><span>20 historias</span><span>6 fases</span><span>1 por decidir</span></div>
 </header>
 
 <section id="acceso">
@@ -110,13 +111,13 @@ ul.open span{color:var(--mute);font-size:14px}
 
   <article class="card">
     <div class="head"><span class="id">H4</span><h4>Sin WhatsApp</h4></div>
-    <p>Como cliente de un local sin WhatsApp conectado, quiero que la caja me muestre el QR de mi tarjeta.</p>
-    <div class="done"><b>Listo cuando</b>La caja lo saca desde mi ficha y queda anotado quién lo hizo.</div>
+    <p>Como cliente de un local sin WhatsApp conectado, quiero que quien atiende me muestre el QR de mi tarjeta.</p>
+    <div class="done"><b>Listo cuando</b>Lo saca desde mi ficha y queda anotado quién lo hizo.</div>
   </article>
 
   <article class="card">
-    <div class="head"><span class="id">H5</span><h4>Me inscribe la caja</h4></div>
-    <p>Como cliente que no puede escanear, quiero que la caja me registre con celular y nombre.</p>
+    <div class="head"><span class="id">H5</span><h4>Me inscriben en el local</h4></div>
+    <p>Como cliente que no puede escanear, quiero que me registren con celular y nombre.</p>
     <div class="done"><b>Listo cuando</b>Queda marcado que acepté los datos y quién me registró.</div>
   </article>
 
@@ -133,15 +134,15 @@ ul.open span{color:var(--mute);font-size:14px}
   <h3>Cliente</h3>
   <div class="line"><span class="id">H7</span><p>Veo cuántos sellos llevo, cuántos faltan y el premio; puedo pedir mi sello. <span class="tag">Ya está</span></p></div>
 
-  <h3>Caja</h3>
+  <h3>Quien atiende (no hace falta una caja)</h3>
   <div class="line"><span class="id">H8</span><p>Entro con un usuario que solo ve Sellos y solo su sede.</p></div>
-  <div class="line"><span class="id">H9</span><p>Me llegan las solicitudes con aviso, y las apruebo o rechazo.</p></div>
-  <div class="line"><span class="id">H10</span><p>Busco por nombre o celular y pongo el sello sin que lo pidan; anoto el valor de la compra.</p></div>
+  <div class="line"><span class="id">H9</span><p>Cuando llega una solicitud me sale una ventana con Aprobar y No; la campana guarda las pendientes. La solicitud dura 1 hora.</p></div>
+  <div class="line"><span class="id">H10</span><p>Busco por nombre o celular y pongo el sello sin que lo pidan: uno por compra; anoto el valor.</p></div>
   <div class="line"><span class="id">H11</span><p>Apruebo el canje que el cliente pide, y empieza una tarjeta nueva.</p></div>
 
   <h3>Dueño</h3>
   <div class="line"><span class="id">H12</span><p>Defino premio y número de sellos (máximo 20), con vista previa.</p></div>
-  <div class="line"><span class="id">H13</span><p>Regalo sellos al inscribirse, para que arranquen con avance.</p></div>
+  <div class="line"><span class="id">H13</span><p>Elijo cuántos sellos regalo al inscribirse, máximo 3 en una tarjeta de 10.</p></div>
   <div class="line"><span class="id">H14</span><p>Elijo sello por visita o por compra desde un monto.</p></div>
   <div class="line"><span class="id">H15</span><p>Pauso la tarjeta sin borrar sellos.</p></div>
   <div class="line"><span class="id">H16</span><p>Copio el enlace o imprimo el QR y el folleto.</p></div>
@@ -149,57 +150,72 @@ ul.open span{color:var(--mute);font-size:14px}
   <div class="line"><span class="id">H18</span><p>Veo el historial de un cliente y anulo un sello mal puesto, con motivo.</p></div>
 </section>
 
+<section id="avisos">
+  <h2>Avisos al celular</h2>
+  <article class="card">
+    <div class="head"><span class="id">H19</span><h4>Aviso</h4></div>
+    <p>Como dueño o empleado, quiero que la solicitud me llegue al celular con el CRM cerrado, para aprobar y seguir.</p>
+    <div class="done"><b>Listo cuando</b>En Android apruebo desde la notificación; en iPhone toco el aviso y luego Aprobar; el primero que aprueba la cierra.</div>
+  </article>
+  <article class="card">
+    <div class="head"><span class="id">H20</span><h4>Quién recibe</h4></div>
+    <p>Como dueño, quiero elegir quién recibe los avisos.</p>
+    <div class="done"><b>Listo cuando</b>Quien no elegí no recibe nada.</div>
+  </article>
+</section>
+
 <section id="flujo">
   <h2>Flujo</h2>
   <ol>
     <li><span>El dueño configura la tarjeta y pone el QR en el mostrador.</span></li>
     <li><span>El cliente lo escanea, deja celular y nombre, y recibe su tarjeta.</span></li>
-    <li><span>Compra. La caja lo busca, o aprueba la solicitud que envió.</span></li>
-    <li><span>El cliente ve el sello en su tarjeta.</span></li>
-    <li><span>Al completar, pide el premio desde la tarjeta y la caja lo aprueba.</span></li>
-    <li><span>Si cambia de celular, la recupera por WhatsApp o en la caja.</span></li>
+    <li><span>Compra y pide su sello; el aviso llega al CRM y al celular.</span></li>
+    <li><span>Alguien aprueba, o busca al cliente y pone el sello.</span></li>
+    <li><span>Al completar, pide el premio desde la tarjeta y alguien lo aprueba.</span></li>
+    <li><span>Si cambia de celular, la recupera por WhatsApp o en el local.</span></li>
   </ol>
 </section>
 
 <section id="fases">
   <h2>Fases</h2>
   <p>OMH programa y Claude revisa. Un commit por fase.</p>
-
   <article class="card">
-    <div class="head"><span class="id">8.3</span><h4>Registro y caja</h4></div>
-    <p>H1, H2 y H4 a H11. Registro sin cédula, tarjeta recordada en el celular, rol Caja y pestaña para registrar.</p>
-    <div class="done"><b>Revisión</b>Una caja no ve otra sede; nada se duplica; un número ajeno no abre tarjetas.</div>
+    <div class="head"><span class="id">8.3</span><h4>Registro y aprobación</h4></div>
+    <p>H1, H2 y H4 a H11. Sin cédula, tarjeta recordada en el celular, usuario que solo ve Sellos, ventana de aprobar y campana.</p>
+    <div class="done"><b>Revisión</b>Nadie ve otra sede; nada se duplica; un número ajeno no abre tarjetas.</div>
   </article>
   <article class="card">
-    <div class="head"><span class="id">8.4</span><h4>Programa</h4></div>
+    <div class="head"><span class="id">8.4</span><h4>Avisos al celular</h4></div>
+    <p>H19 y H20. Android e iPhone desde el CRM web. En iPhone hay que añadirlo a la pantalla de inicio. Se prueba con una dirección segura (HTTPS).</p>
+    <div class="done"><b>Revisión</b>Un aviso viejo o ya aprobado no sella otra vez.</div>
+  </article>
+  <article class="card">
+    <div class="head"><span class="id">8.5</span><h4>Programa</h4></div>
     <p>H12 a H16. Vista previa, sellos de regalo, modo, pausa y enlace.</p>
-    <div class="done"><b>Revisión</b>El regalo se da una vez por número.</div>
+    <div class="done"><b>Revisión</b>El regalo se da una vez por número y respeta el máximo.</div>
   </article>
   <article class="card">
-    <div class="head"><span class="id">8.5</span><h4>Clientes</h4></div>
+    <div class="head"><span class="id">8.6</span><h4>Clientes</h4></div>
     <p>H17 y H18. Cifras, lista, historial y anulación.</p>
     <div class="done"><b>Revisión</b>Las cifras cuadran con los movimientos.</div>
   </article>
   <article class="card">
-    <div class="head"><span class="id">8.6</span><h4>Recuperar por WhatsApp</h4></div>
+    <div class="head"><span class="id">8.7</span><h4>Recuperar por WhatsApp</h4></div>
     <p>H3.</p>
     <div class="done"><b>Revisión</b>El enlace solo sale al número que escribe.</div>
   </article>
   <article class="card">
-    <div class="head"><span class="id">8.7</span><h4>Imagen</h4></div>
-    <p>Logo y color del negocio, y un QR en la tarjeta para que la caja lo escanee.</p>
+    <div class="head"><span class="id">8.8</span><h4>Imagen</h4></div>
+    <p>Logo y color del negocio, y un QR en la tarjeta para escanearlo.</p>
   </article>
 
-  <div class="note">Cada fase se detiene para probarla en la demo. Nada va a producción sin visto bueno. Para después: Google y Apple Wallet, avisos y cumpleaños.</div>
+  <div class="note">Cada fase se detiene para probarla. Nada va a producción sin visto bueno. Para después: app propia, Google y Apple Wallet y cumpleaños.</div>
 </section>
 
 <section id="decidir">
   <h2>Por decidir</h2>
   <ul class="open">
-    <li><strong>¿Quitar la cédula?</strong><span>Recomiendo que sí; las historias ya lo asumen.</span></li>
-    <li><strong>¿Varios sellos de una vez?</strong><span>No: uno por visita o compra.</span></li>
-    <li><strong>¿Cuántos sellos de regalo?</strong><span>Cero, y cada negocio los sube.</span></li>
-    <li><strong>¿Cuentas de caja por sede o por persona?</strong><span>Las que el dueño quiera crear.</span></li>
+    <li><strong>¿Cada empleado aprueba con su propio usuario, o uno compartido por sede?</strong><span>Recomiendo el propio, para saber quién aprobó.</span></li>
   </ul>
 </section>
 </main>
